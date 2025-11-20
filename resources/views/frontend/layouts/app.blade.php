@@ -11,6 +11,9 @@
     {{-- Base font --}}
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
     {{-- Custom CSS (inline so it’s self-contained; move to public/assets/css/frontend.css if you want) --}}
     <style>
         body {
@@ -485,6 +488,279 @@
                 padding: 40px 20px 50px;
             }
         }
+
+                /* Dropdown menu style + hover open */
+        .navbar-nav .dropdown-menu {
+            background-color: #005a9c; /* uses same blue as your header */
+            border-radius: 0;
+            min-width: 200px;
+        }
+
+        .navbar-nav .dropdown-item {
+            color: #fff;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .dropdown-item:hover {
+            background-color: #0092c7; /* second blue from your gradient */
+            color: #fff;
+        }
+
+        /* show dropdown on hover (desktop) */
+        @media (min-width: 992px) {
+            .navbar .dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+        }
+        /* Open navbar dropdown on hover for desktop */
+        @media (min-width: 992px) {
+            .navbar .dropdown:hover > .dropdown-menu {
+                display: block;
+            }
+        }
+        /* ================= HERO ================= */
+        .hero-wrapper {
+            padding: 3rem 0 2.5rem;
+        }
+
+        .hero-carousel {
+            position: relative;
+        }
+
+        .hero-slide {
+            width: 100%;
+            min-height: 420px;
+            padding: 0.5rem 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(13, 110, 253, 0.08); /* primary but subtle */
+            color: #0d6efd;
+        }
+
+        .hero-title-main {
+            font-size: clamp(2.1rem, 3vw + 1rem, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-title-highlight {
+            color: #0d6efd;
+        }
+
+        .hero-text {
+            color: #555;
+            font-size: 0.99rem;
+            max-width: 34rem;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .hero-btn {
+            padding: 0.55rem 1.75rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .hero-btn-outline {
+            border-width: 1px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .hero-meta .dot-separator {
+            margin-inline: 0.4rem;
+        }
+
+        /* Hero image */
+        .hero-image-wrapper {
+            position: relative;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .hero-image-main {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 1.25rem;
+            object-fit: cover;
+        }
+
+        /* Floating card over hero image */
+        .hero-floating-card {
+            position: absolute;
+            bottom: 10%;
+            right: 7%;
+            padding: 0.65rem 1rem;
+            background: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+            align-items: center;
+            gap: 0.9rem;
+            font-size: 0.78rem;
+        }
+
+        .hero-floating-number {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .hero-floating-text {
+            color: #6b7280;
+        }
+
+        .hero-floating-divider {
+            width: 1px;
+            height: 28px;
+            background: #e5e7eb;
+        }
+
+        /* Hero controls + indicators */
+        .hero-control {
+            width: 3rem;
+        }
+
+        .hero-indicators [data-bs-target] {
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 999px;
+        }
+
+        .hero-indicators .active {
+            width: 1.6rem;
+        }
+        /* Proper center alignment for slider indicators */
+        .hero-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%) !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 8px; /* spacing between dots */
+            margin: 0;
+            padding: 0;
+            width: auto;
+        }
+
+        /* Indicator dots size & shape */
+        .hero-indicators button {
+            width: 12px; 
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Active state */
+        .hero-indicators .active {
+            background-color: #0d6efd !important; /* your brand color */
+            width: 28px;                    /* stretched pill shape */
+            border-radius: 12px;
+        }
+
+
+        /* ========== RESPONSIVE HERO ========== */
+
+        @media (max-width: 991.98px) {
+            .hero-wrapper {
+                padding-top: 2.4rem;
+                padding-bottom: 2.2rem;
+            }
+
+            .hero-slide {
+                min-height: auto;
+            }
+
+            .hero-image-wrapper {
+                max-width: 100%;
+            }
+
+            .hero-floating-card {
+                bottom: 6%;
+                right: 50%;
+                transform: translateX(50%);
+                border-radius: 0.9rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-wrapper {
+                padding-top: 2.1rem;
+                padding-bottom: 2.1rem;
+            }
+
+            .hero-slide {
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+            }
+
+            .hero-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-meta {
+                justify-content: center;
+            }
+
+            .hero-title-main {
+                font-size: 1.9rem;
+            }
+
+            .hero-floating-card {
+                font-size: 0.75rem;
+            }
+        }
+        @media (max-width: 767px) {
+            .hero-indicators {
+                bottom: -5px !important;   /* move DOWN */
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+            }
+        }
+
     </style>
 
     @stack('styles')
@@ -501,6 +777,41 @@
 
 {{-- Bootstrap JS --}}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const hero = document.getElementById('homeHero');
+        if (!hero || !window.bootstrap) return;
+
+        // Use Bootstrap's built-in Carousel
+        const carousel = bootstrap.Carousel.getOrCreateInstance(hero, {
+            interval: 6000,
+            ride: 'carousel',
+            pause: 'hover',
+            wrap: true
+        });
+
+        // Swipe support
+        let startX = 0;
+        hero.addEventListener('touchstart', function (e) {
+            startX = e.changedTouches[0].clientX;
+        });
+
+        hero.addEventListener('touchend', function (e) {
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    carousel.next();
+                } else {
+                    carousel.prev();
+                }
+            }
+        });
+    });
+</script>
+
+
 
 @stack('scripts')
 </body>

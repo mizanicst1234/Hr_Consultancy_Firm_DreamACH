@@ -4,101 +4,15 @@
 
 @section('content')
 
-{{-- HERO --}}
-<section class="hero-wrapper">
-    <div class="container hero-inner">
-        <div class="row g-0">
-            <div class="col-lg-7">
-                <div class="hero-slide">
-                    <div class="hero-title-sub">Expert Knowledge</div>
-                    <h1 class="hero-title-main">Transforming The Work Place</h1>
-                    <button class="btn btn-primary hero-btn">More Info</button>
-                </div>
-            </div>
-            <div class="col-lg-5">
-                <img src="{{ asset('asset/frontend/img/hero-1.jpg') }}" alt="Transforming" class="hero-image">
-            </div>
-        </div>
-    </div>
-    <div class="hero-indicators">
-        <span>2 / 3</span>
-    </div>
-</section>
-
-{{-- HOW WE ARE DIFFERENT --}}
-<section class="section section-light">
-    <div class="container">
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-6">
-                <div class="section-title-sub">How We Are Different</div>
-                <div class="section-title-main">
-                    Helping to create engaging, productive and profitable organizations
-                </div>
-                <p class="section-text">
-                    HR Advisor is a recruitment company that provides a comprehensive service that identifies
-                    the role requirements, the experience and skills needed and the key competencies of the job.
-                </p>
-                <p class="section-text mb-0">
-                    We provide a broad menu of Human Resource Outsourcing services for companies, from a complete HR department,
-                    to strategic partnerships and HR consulting.
-                </p>
-            </div>
-            <div class="col-lg-6">
-                <img src="{{ asset('asset/frontend/img/photo2.png') }}" class="img-fluid" alt="Different">
-            </div>
+<section class="internal-hero-strip">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="internal-hero-title">Our Services</div>
+        <div class="breadcrumb-custom">
+            Home / SERVICES
         </div>
     </div>
 </section>
 
-{{-- COMPANIES BENEFITS --}}
-<section class="section section-soft">
-    <div class="container">
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-6">
-                <div class="section-title-sub">HR Consulting Services</div>
-                <h3 class="section-title-main">Companies Benefits</h3>
-                <p class="section-text">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                    labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris,
-                    nisi ut aliquip ex ea commodo consequat.
-                </p>
-                <button class="btn btn-small-outline mt-3">More Info</button>
-            </div>
-            <div class="col-lg-6">
-                <div class="row text-center">
-                    <div class="col-6 mb-4">
-                        <div class="display-6 fw-bold">536</div>
-                        <div class="section-text">Companies Helped</div>
-                    </div>
-                    <div class="col-6 mb-4">
-                        <div class="display-6 fw-bold">103</div>
-                        <div class="section-text">Leadership Programs</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="display-6 fw-bold">663</div>
-                        <div class="section-text">Training Courses</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="display-6 fw-bold">245</div>
-                        <div class="section-text">Strategic Partners</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- QUOTE BAND --}}
-<section class="section-gradient">
-    <div class="container quote-overlay">
-        <div class="row justify-content-center">
-            <div class="col-lg-8 text-center">
-                <p>“ Focus on Your Mission While We Focus on Our HR ”</p>
-                <span>Team HR Advisor</span>
-            </div>
-        </div>
-    </div>
-</section>
 
 {{-- CORE SERVICES --}}
 <section class="section section-light">
@@ -155,26 +69,6 @@
                     <h5>Corporate Ethics Program</h5>
                     <p>Promote ethics and compliance.</p>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- TESTIMONIAL + IMAGE --}}
-<section class="section section-soft">
-    <div class="container">
-        <div class="row g-4 align-items-center">
-            <div class="col-lg-6">
-                <div class="advantages-box">
-                    <p class="mb-2 section-text">
-                        HR Advisor responded quickly to questions and were a pleasure to work with.
-                    </p>
-                    <strong>Jessica Williams</strong><br>
-                    <span class="text-muted" style="font-size: 13px;">Founder, New Look</span>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <img src="{{ asset('asset/frontend/img/photo3.jpg') }}" class="img-fluid" alt="Testimonial">
             </div>
         </div>
     </div>
