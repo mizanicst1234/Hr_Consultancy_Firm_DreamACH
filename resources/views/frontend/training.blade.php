@@ -22,41 +22,117 @@
             </h2>
         </div>
 
-        <div class="row g-4">
-            <div class="col-lg-6">
-                <h4 class="mb-3">Corporate Training Solutions</h4>
-                <p class="section-text">
-                    Customized programs designed for organizations based on their HR needs, policies,
-                    and strategic goals. Topics may include performance management, leadership,
-                    recruitment, and organizational development.
-                </p>
-                <ul>
-                    <li>Needs-based training design</li>
-                    <li>On-site and virtual delivery options</li>
-                    <li>Post-training evaluation and reports</li>
-                </ul>
-            </div>
-
-            <div class="col-lg-6">
-                <h4 class="mb-3">Public Training Programs</h4>
-                <p class="section-text">
-                    Open registration programs for HR professionals and students who want to grow their
-                    skills with industry-relevant training.
-                </p>
-                <ul>
-                    <li>Regular public workshops and bootcamps</li>
-                    <li>Certification focused sessions</li>
-                    <li>Networking opportunities with HR peers</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="mt-5">
-            <h4 class="mb-3">Upcoming Schedule (Static Placeholder)</h4>
-            <p class="section-text">
-                In later steps, this section will be dynamic, managed from the admin panel.
-                Admin will create training programs, dates, and allow registrations.
+        {{-- Dynamic upcoming schedule --}}
+        <div class="mt-3">
+            <h4 class="mb-3">Upcoming Training Schedule</h4>
+            <p class="section-text mb-4">
+                The following programs are dynamically managed from the admin panel. Admin can create,
+                edit and publish trainings, which will appear here when status is set to "published".
             </p>
+
+            <div class="row">
+                {{-- Corporate trainings --}}
+                <div class="col-lg-6 mb-4">
+                    <h5 class="mb-3">Corporate Trainings</h5>
+
+                    @forelse($corporateTrainings as $training)
+                        <div class="card card-shadow mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title mb-1">{{ $training->title }}</h6>
+
+                                @if($training->short_description)
+                                    <p class="mb-2">{{ $training->short_description }}</p>
+                                @endif
+
+                                <p class="mb-1">
+                                    <small>
+                                        @if($training->start_date)
+                                            <strong>Start:</strong>
+                                            {{ $training->start_date->format('d M Y') }}
+                                        @endif
+
+                                        @if($training->end_date)
+                                            &nbsp; | &nbsp; <strong>End:</strong>
+                                            {{ $training->end_date->format('d M Y') }}
+                                        @endif
+                                    </small>
+                                </p>
+
+                                @if($training->location)
+                                    <p class="mb-1">
+                                        <small><strong>Location:</strong> {{ $training->location }}</small>
+                                    </p>
+                                @endif
+
+                                @if(!is_null($training->fee))
+                                    <p class="mb-1">
+                                        <small><strong>Fee:</strong> {{ number_format($training->fee, 2) }}</small>
+                                    </p>
+                                @endif
+
+                                <span class="badge {{ $training->is_online ? 'bg-info' : 'bg-secondary' }}">
+                                    {{ $training->is_online ? 'Online' : 'In Person' }}
+                                </span>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="section-text">
+                            No corporate trainings are currently published.
+                        </p>
+                    @endforelse
+                </div>
+
+                {{-- Public trainings --}}
+                <div class="col-lg-6 mb-4">
+                    <h5 class="mb-3">Public Trainings</h5>
+
+                    @forelse($publicTrainings as $training)
+                        <div class="card card-shadow mb-3">
+                            <div class="card-body">
+                                <h6 class="card-title mb-1">{{ $training->title }}</h6>
+
+                                @if($training->short_description)
+                                    <p class="mb-2">{{ $training->short_description }}</p>
+                                @endif
+
+                                <p class="mb-1">
+                                    <small>
+                                        @if($training->start_date)
+                                            <strong>Start:</strong>
+                                            {{ $training->start_date->format('d M Y') }}
+                                        @endif
+
+                                        @if($training->end_date)
+                                            &nbsp; | &nbsp; <strong>End:</strong>
+                                            {{ $training->end_date->format('d M Y') }}
+                                        @endif
+                                    </small>
+                                </p>
+
+                                @if($training->location)
+                                    <p class="mb-1">
+                                        <small><strong>Location:</strong> {{ $training->location }}</small>
+                                    </p>
+                                @endif
+
+                                @if(!is_null($training->fee))
+                                    <p class="mb-1">
+                                        <small><strong>Fee:</strong> {{ number_format($training->fee, 2) }}</small>
+                                    </p>
+                                @endif
+
+                                <span class="badge {{ $training->is_online ? 'bg-info' : 'bg-secondary' }}">
+                                    {{ $training->is_online ? 'Online' : 'In Person' }}
+                                </span>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="section-text">
+                            No public trainings are currently published.
+                        </p>
+                    @endforelse
+                </div>
+            </div>
         </div>
     </div>
 </section>

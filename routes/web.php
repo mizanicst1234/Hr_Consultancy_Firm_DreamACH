@@ -3,32 +3,37 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Frontend\StudentPanelController;
+use App\Http\Controllers\Admin\TrainingController;
+use App\Http\Controllers\Frontend\TrainingPageController;
+use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Frontend\EventPageController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Frontend\TestimonialPageController;
+use App\Http\Controllers\Frontend\ServicePageController;
 
-// Route::get('/', function () {
-//     return view('welcome');
-// });
 
 /*
 |--------------------------------------------------------------------------
 | Public Frontend Pages
 |--------------------------------------------------------------------------
-|
-| Using simple Route::view for static pages. These use
-| resources/views/frontend/*.blade.php
-|
 */
 
-Route::view('/', 'frontend.home');
-Route::view('/services', 'frontend.services');
+Route::view('/', 'frontend.home')->name('home');
+Route::get('/services', [ServicePageController::class, 'index'])->name('services');
 Route::view('/team', 'frontend.team');                 // existing team page
 
 // New pages based on the project proposal
 Route::view('/about', 'frontend.about');               // About Us page
-Route::view('/training-services', 'frontend.training'); // Training Services page
-Route::view('/student-panel', 'frontend.student-panel'); // HR Student Profile / Panel
+Route::get('/training-services', [TrainingPageController::class, 'index'])
+    ->name('training.services'); // Training Services page
+Route::get('/student-panel', [StudentPanelController::class, 'index'])->name('student.panel'); // HR Student Profile / Panel
 Route::view('/resources', 'frontend.resources');       // Resources / Articles
-Route::view('/testimonials', 'frontend.testimonials'); // Client Testimonials
-Route::view('/events', 'frontend.events');             // Events
+Route::get('/testimonials', [TestimonialPageController::class, 'index'])
+    ->name('testimonials');
+ // Client Testimonials
+Route::get('/events', [EventPageController::class, 'index'])->name('events'); // Events
 Route::view('/contact', 'frontend.contact');           // Contact Us page
 
 /*
@@ -57,14 +62,11 @@ Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        // User management
         Route::resource('users', UserController::class);
-
-        // Later we will add:
-        // Route::resource('students', AdminStudentController::class);
-        // Route::resource('trainings', TrainingController::class);
-        // Route::resource('events', EventController::class);
-        // etc.
+        Route::resource('students', StudentController::class);
+        Route::resource('trainings', TrainingController::class);
+        Route::resource('events', EventController::class);
+        Route::resource('testimonials', TestimonialController::class);
     });
 
 require __DIR__ . '/auth.php';

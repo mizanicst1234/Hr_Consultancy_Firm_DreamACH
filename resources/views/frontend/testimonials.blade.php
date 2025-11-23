@@ -17,33 +17,54 @@
     <div class="container">
         <div class="text-center mb-5">
             <div class="section-title-sub">What Our Clients Say</div>
-            <h2 class="section-title-main">Success Stories & Feedback</h2>
+            <h2 class="section-title-main">Success Stories &amp; Feedback</h2>
         </div>
 
         <p class="section-text mb-4">
-            This page will display client feedback and success stories from consulting and training projects.
-            In future steps we will make this dynamic, so the admin can add and manage testimonials.
+            This page displays client feedback and success stories from consulting and training projects.
+            All testimonials shown here are managed dynamically from the admin panel.
         </p>
 
         <div class="row g-4">
-            <div class="col-md-6">
-                <div class="card card-shadow p-4">
-                    <p class="mb-3">
-                        “Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.”
-                    </p>
-                    <strong>- Sample Client 1</strong><br>
-                    <small>HR Director, Sample Company</small>
+            @forelse($testimonials as $testimonial)
+                <div class="col-md-6">
+                    <div class="card card-shadow p-4 h-100">
+                        <p class="mb-3">
+                            “{{ $testimonial->message }}”
+                        </p>
+
+                        <strong>- {{ $testimonial->name }}</strong><br>
+                        @if($testimonial->position || $testimonial->company)
+                            <small>
+                                {{ $testimonial->position }}
+                                @if($testimonial->position && $testimonial->company)
+                                    , 
+                                @endif
+                                {{ $testimonial->company }}
+                            </small>
+                        @endif
+
+                        @if($testimonial->rating)
+                            <div class="mt-2">
+                                <small>Rating:</small>
+                                @for($i = 1; $i <= 5; $i++)
+                                    @if($i <= $testimonial->rating)
+                                        ★
+                                    @else
+                                        ☆
+                                    @endif
+                                @endfor
+                            </div>
+                        @endif
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card card-shadow p-4">
-                    <p class="mb-3">
-                        “Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.”
+            @empty
+                <div class="col-12">
+                    <p class="section-text text-center">
+                        No testimonials are available yet. Please check back later.
                     </p>
-                    <strong>- Sample Client 2</strong><br>
-                    <small>CEO, Another Company</small>
                 </div>
-            </div>
+            @endforelse
         </div>
     </div>
 </section>

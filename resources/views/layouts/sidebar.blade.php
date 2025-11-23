@@ -38,6 +38,10 @@
         @include("layouts.menus.dashboard_menu")
         @if($role !== 'customer')
             @include("layouts.menus.user_menu")
+            @include("layouts.menus.student_menu")
+            @include("layouts.menus.training_menu")
+            @include("layouts.menus.event_menu")
+            @include("layouts.menus.testimonial_menu")
            
         @endif
         

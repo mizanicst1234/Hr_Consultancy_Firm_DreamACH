@@ -117,7 +117,7 @@
                     {{-- <a href="#" class="ms-2" aria-label="Google Plus"><i class="bi bi-google"></i></a> --}}
 
                     {{-- Removed search icon, added profile icon --}}
-                    <a href="#" class="ms-2" aria-label="Profile"><i class="bi bi-person-circle"></i></a>
+                    <a href="{{ url('/login') }}" class="ms-2" aria-label="Profile"><i class="bi bi-person-circle"></i></a>
                 </div>
 
             </div>
@@ -138,7 +138,7 @@
                     {{-- <a href="#" aria-label="Google Plus"><i class="bi bi-google"></i></a> --}}
 
                     {{-- Removed search icon, added profile icon --}}
-                    <a href="#" aria-label="Profile"><i class="bi bi-person-circle"></i></a>
+                    <a href="{{ url('/login') }}" aria-label="Profile"><i class="bi bi-person-circle"></i></a>
                 </div>
             </div>
 

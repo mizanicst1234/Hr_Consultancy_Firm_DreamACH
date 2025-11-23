@@ -10,7 +10,7 @@
 <body>
 
 <div class="login-container">
-    <img src="{{asset('asset/dist/img/')}}" alt=" Logo" class="img-fluid rounded-circle logo">
+    <img src="{{asset('asset/dist/img/AdminLTELogo.png')}}" alt=" Logo" class="img-fluid rounded-circle logo">
     <div class="title">
         DreamACH
     </div>
