@@ -37,6 +37,12 @@
 
                     @forelse($corporateTrainings as $training)
                         <div class="card card-shadow mb-3">
+                            @if($training->image)
+                                <img src="{{ asset('storage/' . $training->image) }}" 
+                                     class="card-img-top" 
+                                     alt="{{ $training->title }}"
+                                     style="height: 200px; object-fit: cover; width: 100%;">
+                            @endif
                             <div class="card-body">
                                 <h6 class="card-title mb-1">{{ $training->title }}</h6>
 
@@ -88,6 +94,12 @@
 
                     @forelse($publicTrainings as $training)
                         <div class="card card-shadow mb-3">
+                            @if($training->image)
+                                <img src="{{ asset('storage/' . $training->image) }}" 
+                                     class="card-img-top" 
+                                     alt="{{ $training->title }}"
+                                     style="height: 200px; object-fit: cover; width: 100%;">
+                            @endif
                             <div class="card-body">
                                 <h6 class="card-title mb-1">{{ $training->title }}</h6>
 
@@ -137,3 +149,5 @@
     </div>
 </section>
 @endsection
+
+

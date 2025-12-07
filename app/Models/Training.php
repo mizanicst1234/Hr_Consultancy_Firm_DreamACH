@@ -23,6 +23,7 @@ class Training extends Model
         'fee',
         'is_online',
         'status',
+        'image',
     ];
 
     protected $casts = [

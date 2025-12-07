@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.trainings.store') }}" method="POST">
+    <form action="{{ route('admin.trainings.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="form-group">
@@ -79,6 +79,12 @@
                 <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Published</option>
                 <option value="archived" {{ old('status') == 'archived' ? 'selected' : '' }}>Archived</option>
             </select>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group">
+            <label>Training Image</label>
+            <input type="file" name="image" class="form-control">
         </div>
 
         <button class="btn btn-success mt-2" type="submit">Save</button>

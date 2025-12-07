@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.trainings.update', $training) }}" method="POST">
+    <form action="{{ route('admin.trainings.update', $training) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -85,6 +85,19 @@
                 <option value="published" {{ $training->status == 'published' ? 'selected' : '' }}>Published</option>
                 <option value="archived" {{ $training->status == 'archived' ? 'selected' : '' }}>Archived</option>
             </select>
+        </div>
+
+        <!-- Training Image -->
+        <div class="form-group mt-2">
+            <label>Training Image</label>
+            <input type="file" name="image" class="form-control">
+            @if($training->image)
+                <img src="{{ asset('storage/' . $training->image) }}" 
+                     alt="Training Image" 
+                     width="120" 
+                     class="mt-2" 
+                     style="object-fit: cover; border-radius: 5px;">
+            @endif
         </div>
 
         <button class="btn btn-success mt-2" type="submit">Update</button>

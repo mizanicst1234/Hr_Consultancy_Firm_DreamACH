@@ -15,6 +15,7 @@
         <thead>
         <tr>
             <th>#</th>
+            <th>Image</th>
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
@@ -26,7 +27,21 @@
         <tbody>
         @foreach($students as $student)
             <tr>
-                <td>{{ $loop->iteration + ($students->currentPage()-1)*$students->perPage() }}</td>
+                <td>{{ $loop->iteration + ($students->currentPage()-1) * $students->perPage() }}</td>
+
+                {{-- Student Image --}}
+                <td>
+                    @if($student->image)
+                        <img src="{{ asset('storage/'  . $student->image) }}" 
+                             alt="{{ $student->name }}" 
+                             style="width:50px; height:50px; object-fit:cover; border-radius:50%;">
+                    @else
+                        <img src="{{ asset('asset/frontend/img/default-user.png') }}" 
+                             alt="No Image" 
+                             style="width:50px; height:50px; object-fit:cover; border-radius:50%;">
+                    @endif
+                </td>
+
                 <td>{{ $student->name }}</td>
                 <td>{{ $student->email }}</td>
                 <td>{{ $student->phone }}</td>

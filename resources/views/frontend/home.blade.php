@@ -166,22 +166,17 @@
 <section class="section section-light">
     <div class="container">
         <div class="row align-items-start mb-5">
-            <div class="col-lg-6">
+            <div class="col-lg-12">
                 <div class="section-title-sub">How We Are Different</div>
                 <h2 class="section-title-main">
                     Helping to create engaging, productive and profitable organizations
                 </h2>
             </div>
-            <div class="col-lg-6">
-                <p class="section-text mb-0">
-                    HR Advisor is a recruitment and HR consulting company that provides a comprehensive
-                    service. We address the real requirements in the organization and design job descriptions,
-                    role expectations and performance standards that are clear and measurable.
-                </p>
-            </div>
         </div>
 
+        <!-- IMAGE + TEXT IN SAME ROW -->
         <div class="row align-items-center g-4">
+            <!-- IMAGE -->
             <div class="col-lg-7 position-relative">
                 <img src="{{ asset('asset/frontend/img/photo3.jpg') }}" alt="HR Discussion" class="img-fluid shadow-sm">
 
@@ -194,17 +189,24 @@
                     </p>
                 </div>
 
-                {{-- teal box - MOBILE (below image with left margin) --}}
+                {{-- teal box - MOBILE --}}
                 <div class="bg-info text-white p-3 shadow-sm d-block d-lg-none mt-3 ms-3" style="max-width:330px;">
                     <p class="mb-0" style="font-size:14px; line-height:1.7;">
                         With our specialists and experts at your disposal, you will face complex HR issues
                         with confidence and clarity.
                     </p>
                 </div>
+            </div>
 
+            <!-- TEXT BESIDE IMAGE (RIGHT SIDE) -->
+            <div class="col-lg-5">
+                <p class="section-text mb-0">
+                    HR Advisor is a recruitment and HR consulting company that provides a comprehensive
+                    service. We address the real requirements in the organization and design job
+                    descriptions, role expectations and performance standards that are clear and measurable.
+                </p>
             </div>
         </div>
-
     </div>
 </section>
 
@@ -362,64 +364,124 @@
         <h3 class="section-title-main mb-4">Grow Your HR &amp; Leadership Skills</h3>
 
         <div class="row g-4">
-            {{-- Course 1 --}}
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm course-card h-100">
-                    <img src="{{ asset('asset/frontend/img/photo4.jpg') }}" class="card-img-top" alt="Course 1">
-                    <div class="card-body d-flex flex-column">
-                        <h5>Operational Management and Strategic Planning</h5>
-                        <div class="course-meta mb-2">8-week online program</div>
-                        <p class="section-text mb-3">
-                            Learn how to align HR operations with your organization’s long-term strategy.
-                        </p>
-                        <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <span class="course-price">$120</span>
-                            <button class="btn btn-small-outline">More Info</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
-            {{-- Course 2 --}}
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm course-card h-100">
-                    <img src="{{ asset('asset/frontend/img/hero-1.jpg') }}" class="card-img-top" alt="Course 2">
-                    <div class="card-body d-flex flex-column">
-                        <h5>Team Building and People Management</h5>
-                        <div class="course-meta mb-2">4-week online program</div>
-                        <p class="section-text mb-3">
-                            Strengthen your ability to manage teams, handle conflict and coach performance.
-                        </p>
-                        <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <span class="course-price">Free!</span>
-                            <button class="btn btn-small-outline">More Info</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            {{-- Loop Corporate Trainings --}}
+            @forelse($corporateTrainings as $training)
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm course-card h-100">
+                        
+                        {{-- Image --}}
+                        @if($training->image)
+                            <img src="{{ asset('storage/' . $training->image) }}" 
+                                 class="card-img-top" alt="{{ $training->title }}">
+                        @else
+                            <img src="{{ asset('asset/frontend/img/default-course.jpg') }}" 
+                                 class="card-img-top" alt="Course">
+                        @endif
 
-            {{-- Course 3 --}}
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm course-card h-100">
-                    <img src="{{ asset('asset/frontend/img/photo3.jpg') }}" class="card-img-top" alt="Course 3">
-                    <div class="card-body d-flex flex-column">
-                        <h5>Improving Resource Management</h5>
-                        <div class="course-meta mb-2">6-week online program</div>
-                        <p class="section-text mb-3">
-                            Tools and techniques for scheduling, workload management and workforce planning.
-                        </p>
-                        <div class="mt-auto d-flex justify-content-between align-items-center">
-                            <span class="course-price">$80</span>
-                            <button class="btn btn-small-outline">More Info</button>
+                        <div class="card-body d-flex flex-column">
+                            
+                            {{-- Title --}}
+                            <h5>{{ $training->title }}</h5>
+
+                            {{-- Duration --}}
+                            <div class="course-meta mb-2">
+                                {{ $training->duration ?? 'Training Program' }}
+                            </div>
+
+                            {{-- Description --}}
+                            @if($training->short_description)
+                                <p class="section-text mb-3">
+                                    {{ $training->short_description }}
+                                </p>
+                            @endif
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+
+                                {{-- Fee --}}
+                                <span class="course-price">
+                                    @if(!is_null($training->fee))
+                                        ${{ number_format($training->fee, 2) }}
+                                    @else
+                                        Free!
+                                    @endif
+                                </span>
+
+                                {{-- More info button --}}
+                                <a href="{{ route('training.details', $training->id) }}" 
+                                   class="btn btn-small-outline">
+                                    More Info
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            @empty
+                <p class="section-text">No corporate trainings available at the moment.</p>
+            @endforelse
+
+
+            {{-- Loop Public Trainings --}}
+            @forelse($publicTrainings as $training)
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm course-card h-100">
+
+                        {{-- Image --}}
+                        @if($training->image)
+                            <img src="{{ asset('storage/' . $training->image) }}" 
+                                 class="card-img-top" alt="{{ $training->title }}">
+                        @else
+                            <img src="{{ asset('asset/frontend/img/default-course.jpg') }}" 
+                                 class="card-img-top" alt="Course">
+                        @endif
+
+                        <div class="card-body d-flex flex-column">
+
+                            {{-- Title --}}
+                            <h5>{{ $training->title }}</h5>
+
+                            {{-- Duration --}}
+                            <div class="course-meta mb-2">
+                                {{ $training->duration ?? 'Training Program' }}
+                            </div>
+
+                            {{-- Description --}}
+                            @if($training->short_description)
+                                <p class="section-text mb-3">
+                                    {{ $training->short_description }}
+                                </p>
+                            @endif
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+
+                                {{-- Fee --}}
+                                <span class="course-price">
+                                    @if(!is_null($training->fee))
+                                        ${{ number_format($training->fee, 2) }}
+                                    @else
+                                        Free!
+                                    @endif
+                                </span>
+
+                                {{-- More info button --}}
+                                <a href="{{ route('training.details', $training->id) }}" 
+                                   class="btn btn-small-outline">
+                                    More Info
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            @empty
+                <p class="section-text">No public trainings available at the moment.</p>
+            @endforelse
+
         </div>
 
-        {{-- bottom button similar to design --}}
+        {{-- Bottom button --}}
         <div class="text-center mt-5">
-            <button class="btn btn-primary hero-btn">More Info</button>
+            <a href="{{ route('trainings.all') }}" class="btn btn-primary hero-btn">More Info</a>
         </div>
     </div>
 </section>

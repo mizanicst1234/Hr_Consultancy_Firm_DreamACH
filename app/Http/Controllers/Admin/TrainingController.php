@@ -33,10 +33,16 @@ class TrainingController extends Controller
             'fee'               => 'nullable|numeric|min:0',
             'is_online'         => 'nullable|boolean',
             'status'            => 'required|in:draft,published,archived',
+            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048', // <-- image validation
         ]);
 
         $data = $request->all();
         $data['is_online'] = $request->has('is_online');
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('training', 'public');
+        }
 
         Training::create($data);
 
@@ -64,10 +70,21 @@ class TrainingController extends Controller
             'fee'               => 'nullable|numeric|min:0',
             'is_online'         => 'nullable|boolean',
             'status'            => 'required|in:draft,published,archived',
+            'image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048', // <-- image validation
         ]);
 
         $data = $request->all();
         $data['is_online'] = $request->has('is_online');
+
+        // Handle image upload
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($training->image && \Storage::disk('public')->exists($training->image)) {
+                \Storage::disk('public')->delete($training->image);
+            }
+
+            $data['image'] = $request->file('image')->store('training', 'public');
+        }
 
         $training->update($data);
 

@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class Student extends Model
+class Student extends Authenticatable
 {
-    use HasFactory;
+    use HasFactory, Notifiable;
+
+    protected $guard = 'student';
 
     protected $fillable = [
         'name',
@@ -20,5 +23,11 @@ class Student extends Model
         'country',
         'address',
         'status',
+        'image',
+        'password',
+    ];
+
+    protected $hidden = [
+        'password',
     ];
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class StudentController extends Controller
 {
@@ -32,9 +33,16 @@ class StudentController extends Controller
             'country'    => 'nullable|string|max:100',
             'address'    => 'nullable|string',
             'status'     => 'required|in:active,inactive,blocked',
+            'image'      => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);
 
-        Student::create($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('students', 'public');
+        }
+
+        Student::create($data);
 
         return redirect()
             ->route('admin.students.index')
@@ -59,9 +67,21 @@ class StudentController extends Controller
             'country'    => 'nullable|string|max:100',
             'address'    => 'nullable|string',
             'status'     => 'required|in:active,inactive,blocked',
+            'image'      => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);
 
-        $student->update($request->all());
+        $data = $request->all();
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($student->image) {
+                Storage::disk('public')->delete($student->image);
+            }
+
+            $data['image'] = $request->file('image')->store('students', 'public');
+        }
+
+        $student->update($data);
 
         return redirect()
             ->route('admin.students.index')

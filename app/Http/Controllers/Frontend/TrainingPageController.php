@@ -23,4 +23,10 @@ class TrainingPageController extends Controller
 
         return view('frontend.training', compact('corporateTrainings', 'publicTrainings'));
     }
+    public function show($id)
+    {
+        $training = Training::findOrFail($id);
+
+        return view('frontend.training-details', compact('training'));
+    }
 }

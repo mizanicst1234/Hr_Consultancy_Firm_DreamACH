@@ -37,7 +37,14 @@
         <div class="row g-4">
             @forelse($students as $student)
                 <div class="col-md-4">
-                    <div class="card card-shadow h-100">
+                    <div class="card card-shadow h-100 text-center">
+                        {{-- Student Image --}}
+                        <div class="mt-3">
+                            <img src="{{ $student->image ? asset('storage/' . $student->image) : asset('asset/frontend/img/default-user.png') }}"
+                                 alt="{{ $student->name }}"
+                                 style="width:100px; height:100px; object-fit:cover; border-radius:50%; border:1px solid #ddd; padding:2px;">
+                        </div>
+
                         <div class="card-body">
                             <h5 class="card-title mb-1">{{ $student->name }}</h5>
                             @if($student->university || $student->department)

@@ -15,6 +15,7 @@
         <thead>
         <tr>
             <th>#</th>
+            <th>Image</th> <!-- Added Image Column -->
             <th>Title</th>
             <th>Type</th>
             <th>Start</th>
@@ -27,6 +28,17 @@
         @foreach($trainings as $training)
             <tr>
                 <td>{{ $loop->iteration + ($trainings->currentPage()-1) * $trainings->perPage() }}</td>
+                <td>
+                    @if($training->image)
+                        <img src="{{ asset('storage/' . $training->image) }}" 
+                             alt="{{ $training->title }}" 
+                             width="50" 
+                             height="50" 
+                             style="object-fit: cover; border-radius: 5px;">
+                    @else
+                        -
+                    @endif
+                </td>
                 <td>{{ $training->title }}</td>
                 <td>{{ ucfirst($training->type) }}</td>
                 <td>{{ $training->start_date ? $training->start_date->format('d M Y') : '-' }}</td>

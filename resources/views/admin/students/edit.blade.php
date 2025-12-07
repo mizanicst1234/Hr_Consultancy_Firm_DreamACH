@@ -16,7 +16,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.students.update', $student) }}" method="POST">
+    <form action="{{ route('admin.students.update', $student) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -63,6 +63,20 @@
         <div class="form-group">
             <label>Address</label>
             <textarea name="address" class="form-control">{{ old('address', $student->address) }}</textarea>
+        </div>
+
+        {{-- Image Upload --}}
+        <div class="form-group">
+            <label>Image</label>
+            <input type="file" name="image" class="form-control mb-2">
+
+            @if($student->image)
+                <div class="mt-2">
+                    <img src="{{ asset('storage/'  . $student->image) }}"
+                         alt="{{ $student->name }}" 
+                         style="max-width: 150px; height: auto; border:1px solid #ddd; padding:2px;">
+                </div>
+            @endif
         </div>
 
         <div class="form-group">
